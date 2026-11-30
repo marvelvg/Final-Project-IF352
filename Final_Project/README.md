@@ -14,3 +14,15 @@ npm i && npm run dev
 To started installed dependecies on packages
 
 # Features 
+
+All Component are showed in one page
+
+<!-- Main Menu -->
+
+<!-- Search -->
+
+<!-- Cart -->
+
+<!-- Order Form -->
+
+<!-- Order Summary -->

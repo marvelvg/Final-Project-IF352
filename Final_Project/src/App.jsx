@@ -1,33 +1,51 @@
-import Emojipedia from "./components/emojipedia";
-import Card from "./components/Card";
+import { useState, useEffect } from "react";
+import HeaderKopi from "./components/HeaderKopi";
+import Menu from "./components/Menu";
+import OrderForm from "./components/OrderForm";
 
-function CreateCard(Emoji) {
+export default function App() {
+  const [items, setItems] = useState([]);
+  const [dataIsLoaded, setDataIsLoaded] = useState(false);
+
+  useEffect(() => {
+    fetch("./menu.json")
+      .then((res) => res.json())
+      .then((json) => {
+        setItems(json);
+        setDataIsLoaded(true);
+      });
+  }, []);
+
+  // Isi keranjang
+  let Counter = 0;
+  const buttonName = ["Semua", "Coffee-Based", "Non-Coffee", "Snacks"];
+
+  // Category
+  const [selected, setSelected] = useState("");
+  const tipeKopiFilter = (selected === "Semua" || selected === "") ? items : items.filter((item) => item.category === selected);
+  // items.filter((item) => item.category == selected || selected == "" || selected == "Semua") //Cara 2
+
+  const namaMethod = ["Dine In", "Take away", "Delivery"];
+  const [metode, setMetode] = useState("");
+
+  const [keranjang, setKeranjang] = useState([]);
+
+  const addHandler = (item) => {
+    setKeranjang([...keranjang, item]);
+  }
+
   return (
-    <Card
-      key={Emoji.id}
-      nama={Emoji.name}
-      img={Emoji.imgURL}
-      desc={Emoji.Desc}
-    />
+    <div className=" text-light max-height w-auto" style={{ height: '4800px', backgroundColor: "lightyellow" }}>
+      <HeaderKopi Counter={Counter} />
+      <div className="row">
+        {/* Main Menu */}
+        <Menu buttonName={buttonName} key={buttonName} tipeKopiFilter={tipeKopiFilter} selected={selected} setSelected={setSelected} onAdd={addHandler} />
+        {/* Keranjang  Belanja & Form Pemesanan*/}
+        <OrderForm items={items} namaMethod={namaMethod} metode={metode} setMetode={setMetode} keranjang={keranjang} setKeranjang={setKeranjang} />
+
+      </div>
+    </div >
   );
 }
 
-function App() {
 
-  return (
-    <div className="bg-dark text-light max-height w-auto" style={{ height: '1200px' }}>
-      <div style={{ width: '400px' }} className="mx-auto border mb-5 border-warning border-2 rounded bg-dark ">
-        <h1 className="text-center text-warning"> Emoji Pedia </h1>
-      </div>
-
-      <div key={Emojipedia.key} className="container">
-        <div className="row">
-          {Emojipedia.map(CreateCard)}
-        </div>
-      </div>
-
-    </div>
-  );
-}
-
-export default App;
