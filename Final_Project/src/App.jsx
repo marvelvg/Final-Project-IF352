@@ -3,6 +3,7 @@ import HeaderKopi from "./components/HeaderKopi";
 import Menu from "./components/Menu";
 import OrderForm from "./components/OrderForm";
 import OrderSummary from "./components/OrderSummary";
+import FooterKopi from "./components/FooterKopi";
 
 export default function App() {
   const [items, setItems] = useState([]);
@@ -97,6 +98,8 @@ export default function App() {
         }
 
       </div>
+
+      <FooterKopi />
     </div >
   );
 }

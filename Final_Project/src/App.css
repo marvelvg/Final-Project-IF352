@@ -29,3 +29,8 @@
 .biar-keren {
     box-shadow: rgb(255, 254, 184) 1px 1px 4px;
 }
+
+.content-footer:hover {
+    scale: 1.01;
+    transform: rotate(-5deg);
+}
