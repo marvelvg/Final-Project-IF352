@@ -1,6 +1,31 @@
-.header{
-    font-size: 20px; 
+.header {
+    font-size: 20px;
     font-weight: 1000;
     text-align: center;
 }
 
+.cart-btn {
+    border-radius: 50%;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cart-btn:hover {
+    background-color: rgba(184, 134, 11, 0.15);
+    transform: scale(1.1);
+}
+
+.cart-btn svg {
+    transition: transform 0.2s ease;
+}
+
+.cart-btn:hover svg {
+    transform: rotate(-10deg);
+}
+
+.cart-btn:active {
+    transform: scale(0.95);
+}
+
+.biar-keren {
+    box-shadow: rgb(255, 254, 184) 1px 1px 4px;
+}
